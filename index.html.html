@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8f4fd">
+<title>Sicher im Internet – Lukas und Boti</title>
+<style>
+:root{--bg:#e8f4fd;--ink:#0c2a43;--card:#ffffff;--ice:#f6fbff;--ln:#bae6fd;--g:#0369a1;--g2:#0284c7;--sky:#38bdf8;--a:#f59e0b;--bad:#c62828;--ok:#047857;--sh:rgba(2,132,199,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071a2e;--ink:#e3f2ff;--card:#0d2842;--ice:#113252;--ln:#25507a;--g:#38bdf8;--g2:#0ea5e9;--sky:#38bdf8;--a:#fbbf24;--bad:#ff7a70;--ok:#4fd8a4;--sh:rgba(0,0,0,.35)}}
+:root[data-theme=dark]{--bg:#071a2e;--ink:#e3f2ff;--card:#0d2842;--ice:#113252;--ln:#25507a;--g:#38bdf8;--g2:#0ea5e9;--sky:#38bdf8;--a:#fbbf24;--bad:#ff7a70;--ok:#4fd8a4;--sh:rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(180deg,var(--ice),var(--bg) 460px) no-repeat;color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:linear-gradient(180deg,var(--card),var(--ice));border-bottom:3px solid var(--g2);box-shadow:0 3px 14px var(--sh);padding:8px 14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:3px 0}
+h1,h2,h3{font-family:"Palatino Linotype",Palatino,Georgia,serif;margin:.2em 0}
+h1{font-size:1.25rem;flex:1}h2{font-size:1.5rem}h3{font-size:1.05rem}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.b{border:2px solid var(--g2);background:var(--card);color:var(--g);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;box-shadow:0 2px 6px var(--sh);transition:background .2s,color .2s}
+.b:hover,.b.on{background:var(--g);color:var(--bg);border-color:var(--g)}
+.b:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.big{padding:10px 16px;font-weight:700}
+.bar{height:10px;border-radius:9px;background:var(--ln);overflow:hidden;flex:1;min-width:80px}
+.bar i{display:block;height:100%;transition:width .6s}
+i.ok{background:linear-gradient(90deg,var(--sky),var(--ok))}i.am{background:var(--a)}i.bd{background:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+.c{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 2px 10px var(--sh)}
+.rk{border-radius:20px;padding:2px 10px;font:600 .8rem system-ui;color:var(--bg);vertical-align:middle}
+.r0{background:var(--ok)}.r1{background:var(--a);color:#0c2a43}.r2{background:var(--bad)}
+.scene{position:relative;height:210px;border-radius:16px;overflow:hidden;border:3px solid var(--g2);box-shadow:0 4px 16px var(--sh);--gd:#f1d9a6;--gb:#d9ad57}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--gd);border-top:4px solid var(--gb)}
+[data-s="0"]{background:linear-gradient(#bfe6fb,#fff3d1)}[data-s="1"]{background:linear-gradient(#7dd0f8,#e6f6ff)}
+[data-s="2"]{background:linear-gradient(#8fbdf2,#ffdcae)}[data-s="3"]{background:linear-gradient(#0b2a55,#2a6db5);--gd:#1c4f86;--gb:#0f3358}
+.sun{position:absolute;right:12px;top:8px;font-size:30px}
+.lk{position:absolute;bottom:12px;left:14px;width:92px;z-index:1}
+.boti{position:absolute;width:62px;z-index:2;animation:fly 18s ease-in-out infinite}
+.boti svg{display:block;animation:bob 2.6s ease-in-out infinite}
+@keyframes fly{0%,100%{left:6%;top:6%}25%{left:62%;top:22%}50%{left:34%;top:46%}75%{left:72%;top:6%}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(5deg)}}
+.boti[data-m=ok] svg{animation:hop .6s ease-in-out infinite;filter:drop-shadow(0 0 8px #34d399)}
+.boti[data-m=bad] svg{animation:alarm .35s ease-in-out infinite;filter:drop-shadow(0 0 8px #ff6b6b)}
+@keyframes hop{50%{transform:translateY(-14px)}}
+@keyframes alarm{50%{transform:scale(1.18) rotate(-9deg)}}
+.mo,.mb{display:none}[data-m=ok] .mo,[data-m=bad] .mb{display:inline}[data-m=ok] .mn,[data-m=bad] .mn{display:none}
+.say{border:2px solid var(--g2);border-radius:14px;padding:8px 12px;margin:10px 0;background:var(--ice);font-family:"Segoe Print","Bradley Hand",cursive;line-height:1.6}
+.dev{position:relative;border:3px solid var(--g2);border-radius:12px;background:var(--ice);padding:12px;min-height:200px;overflow:hidden}
+.ph{max-width:330px;margin:0 auto;border-radius:26px}
+.shake{animation:shake .5s}.fl::after{content:"";position:absolute;inset:0;background:var(--bad);opacity:0;animation:fl .8s;pointer-events:none}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes fl{30%{opacity:.4}}
+.mail{border:1px dashed var(--ln);border-radius:8px;padding:8px;margin:8px 0}
+.lnk{color:var(--bad);text-decoration:underline}
+.btns{display:grid;gap:6px;margin-top:8px}
+.bub{display:inline-block;background:var(--g);color:var(--bg);border-radius:14px;padding:6px 10px;margin:4px 0;max-width:92%}
+.bub.in{background:var(--ln);color:var(--ink)}
+textarea{width:100%;font:inherit;border:2px solid var(--ln);border-radius:10px;padding:8px;background:var(--ice);color:var(--ink);margin-bottom:8px}
+.cap{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:.85rem}
+.pill{flex:1;text-align:center;border:2px solid var(--ok);border-radius:30px;padding:6px;font-family:monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.urg{height:8px;background:var(--ln);border-radius:6px;overflow:hidden;margin:8px 0 2px}
+.urg i{display:block;height:100%;background:var(--bad);animation:drain 30s linear forwards}
+@keyframes drain{from{width:100%}to{width:0}}
+.pulse{color:var(--bad);font-weight:700;animation:pul 1s infinite}@keyframes pul{50%{opacity:.4}}
+.net{width:100%;direction:ltr;margin-top:8px}
+.pipe{stroke:var(--g2);stroke-width:6;fill:none}
+.leak{stroke:var(--bad);stroke-width:4;stroke-dasharray:10 8;fill:none;animation:dash 1s linear infinite}
+.tun{stroke:var(--ok);stroke-width:5;stroke-dasharray:14 8;fill:none;animation:dash .8s linear infinite}
+.tubo{stroke:var(--ok);stroke-width:18;opacity:.25;fill:none;stroke-linecap:round}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.st{border-radius:10px;padding:6px 10px;margin:10px 0 6px;font-weight:700;color:var(--bg)}.st.ok{background:var(--ok)}.st.bd{background:var(--bad)}
+.score{font:700 2.6rem Georgia,serif}
+.slot [contenteditable]{border-bottom:2px dashed var(--sky);min-height:1.8em;padding:2px}
+.slot [contenteditable]:empty::before{content:attr(data-ph);opacity:.5}
+mark{background:var(--a);color:#0c2a43;padding:0 4px;border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.chip{padding:3px 10px;font-size:.85rem;border-radius:20px}
+.eve{display:grid;gap:6px;margin-top:10px;border:2px dashed var(--g2);border-radius:10px;padding:8px;background:var(--card)}
+.mor{word-break:break-all}.lock{display:inline-block}.pop{animation:lockpop .5s}
+@keyframes lockpop{40%{transform:scale(1.6) rotate(-14deg)}}
+::selection{background:var(--sky);color:#06263f}
+.net .lb{fill:var(--bad)}.net .lo{fill:var(--ok)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cl{all:unset;cursor:pointer;border-bottom:2px dotted var(--a);padding:0 2px;border-radius:3px}
+.cl:hover,.cl:focus-visible{background:var(--a);color:#0c2a43;outline:2px solid var(--g2)}
+.cl.f{background:var(--a);color:#0c2a43;border-bottom-style:solid}
+.cl.hn{animation:pul 1s infinite}
+.dots{letter-spacing:4px;color:var(--g)}
+.opt{text-align:start;display:block;width:100%}
+.say small{display:block;margin-top:4px;font-family:system-ui,sans-serif;opacity:.85}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="mn"></main>
+<script>
+/* ---------- Texte: [DE, EN, AR] ---------- */
+const D={
+app:['Sicher im Internet','Safe on the Internet','آمن على الإنترنت'],
+rep:['Bericht','Report','التقرير'],
+risk:['Risikostufe','Risk level','مستوى الخطر'],
+lv:[['Niedrig','Mittel','Hoch'],['Low','Medium','High'],['منخفض','متوسط','مرتفع']],
+n:[['Phishing','Sichere Netzwerke','Ende-zu-Ende-Verschlüsselung','Social Engineering'],['Phishing','Secure networks','End-to-end encryption','Social engineering'],['التصيّد الاحتيالي','الشبكات الآمنة','التشفير من طرف إلى طرف','الهندسة الاجتماعية']],
+safe:['Sicherheit','Safety','الأمان'],
+snd:['Ton','Sound','الصوت'],
+b0:['Guten Morgen! Kaffee steht, Vorlesung um 9 – und im Postfach blinkt eine „dringende“ Mail.','Morning! Coffee’s ready, lecture at 9 – and an “urgent” email is blinking in the inbox.','صباح الخير! القهوة جاهزة والمحاضرة في التاسعة، وفي البريد رسالة «عاجلة».'],
+b1:['Café neben der Bib. Die Bewerbung.pdf muss heute noch raus – welches WLAN, mit oder ohne VPN?','Café next to the library. Bewerbung.pdf has to go out today – which Wi-Fi, with or without VPN?','مقهى بجانب المكتبة. يجب إرسال Bewerbung.pdf اليوم – أي شبكة، وهل نستخدم VPN؟'],
+b2:['Feierabend! Lukas schreibt Tim wegen der Gruppenarbeit.','Done for the day! Lukas texts Tim about the group project.','انتهى اليوم! لوكاس يراسل تيم بخصوص العمل الجماعي.'],
+b3:['21 Uhr, Lukas ist müde – da piept eine Nachricht.','9 pm, Lukas is tired – a message pings.','التاسعة مساءً ولوكاس متعب – تصله رسالة.'],
+f0a:['Die Seite war gefälscht – deine Zugangsdaten sind jetzt weg. Aua.','The page was fake – your login is gone now. Ouch.','كانت الصفحة مزيفة – ضاعت بيانات دخولك. آه!'],
+f0b:['Stark! „paypa1“ mit Ziffer 1, Zeitdruck, fremde Domain – gemeldet und gelöscht.','Nice! “paypa1” with a 1, time pressure, odd domain – reported and deleted.','ممتاز! «paypa1» برقم 1 وضغط للوقت ونطاق غريب – تم الإبلاغ والحذف.'],
+f1a:['Offenes WLAN ohne VPN: Mitleser sehen deine Bewerbung im Klartext!','Open Wi-Fi without VPN: eavesdroppers see your application in plain text!','شبكة مفتوحة بلا VPN: يرى المتطفلون طلبك كنص واضح!'],
+f1b:['Verschlüsselt unterwegs – die Datei kommt sicher an.','Encrypted on the way – the file arrives safely.','مشفّرة في الطريق – يصل الملف بأمان.'],
+f2:['Unterwegs nur Zeichensalat – nur Lukas und Tim haben die Schlüssel.','Only gibberish on the way – just Lukas and Tim hold the keys.','في الطريق رموز غير مفهومة – المفاتيح مع لوكاس وتيم فقط.'],
+f3a:['Mit dem Code übernimmt jemand Lukas’ Konto. Der „Tim“ war ein Betrüger.','With that code someone takes over Lukas’ account. “Tim” was a scammer.','بهذا الرمز يستولي شخص على حساب لوكاس. «تيم» كان محتالاً.'],
+f3b:['Okay, geblockt – besser noch: den echten Tim zurückrufen.','Okay, blocked – even better: call the real Tim back.','جيد، تم الحظر – والأفضل الاتصال بتيم الحقيقي.'],
+f3c:['Perfekt! Tim hat sein Handy – die Nachricht war Fake.','Perfect! Tim has his phone – the message was fake.','ممتاز! تيم يملك هاتفه – الرسالة مزيفة.'],
+open0:['E-Mail öffnen','Open email','فتح البريد'],
+open3:['Nachricht öffnen','Open message','فتح الرسالة'],
+subj:['Dringende Sicherheitswarnung','Urgent security warning','تحذير أمني عاجل'],
+body0:['Ihr Konto wird sofort gesperrt! Bestätigen Sie Ihre Daten innerhalb von 24 Stunden.','Your account will be locked immediately! Confirm your details within 24 hours.','سيتم حظر حسابك فوراً! أكّد بياناتك خلال 24 ساعة.'],
+lnk:['Jetzt bestätigen','Confirm now','أكّد الآن'],
+c0a:['Auf den Link klicken','Click the link','النقر على الرابط'],
+c0b:['Absender prüfen & als Phishing melden','Check sender & report as phishing','فحص المرسل والإبلاغ عن التصيّد'],
+wo:['offen','open','مفتوحة'],ws:['gesichert','secured','محمية'],
+on:['an','on','مفعّل'],off:['aus','off','معطّل'],
+send1:['Datei senden','Send file','إرسال الملف'],
+send2:['Verschlüsselt senden','Send encrypted','إرسال مشفّر'],
+msg:['Treffen wir uns um 19 Uhr? Ich bring die Folien mit.','Shall we meet at 7 pm? I’ll bring the slides.','نلتقي الساعة 7 مساءً؟ سأحضر الشرائح.'],
+tm4:['Handy weg! Schick mir schnell den Code, der gleich per SMS kommt! Dringend!','Lost my phone! Quick, send me the code that’s about to arrive by SMS! Urgent!','فقدت هاتفي! أرسل لي بسرعة الرمز الذي سيصلك برسالة! عاجل!'],
+tmn:['Tim (neue Nummer)','Tim (new number)','تيم (رقم جديد)'],
+urg:['Er wartet … Antwort in 0:30','He’s waiting … reply in 0:30','ينتظر … رد خلال 0:30'],
+c3a:['Code sofort schicken','Send the code now','إرسال الرمز فوراً'],
+c3b:['Blockieren','Block','حظر'],
+c3c:['Tim unter bekannter Nummer anrufen','Call Tim on his known number','الاتصال بتيم على رقمه المعروف'],
+trap:['Falle!','Trap!','فخ!'],ok:['Sicher!','Safe!','آمن!'],
+retry:['Nochmal versuchen','Try again','حاول مجدداً'],sw:['Szenario wechseln','Switch scenario','بدّل السيناريو'],
+al:['Im Alltag erkennen','Spot it in real life','كيف تكتشفه في حياتك'],
+my:['Wahr oder Mythos?','True or myth?','صحيح أم خرافة؟'],rv:['Auflösen','Reveal','اكشف'],ft:['Fakt','Fact','حقيقة'],
+A:[['Absender-Domain prüfen, Maus über Links halten, nie Daten über einen Mail-Link eingeben.','Wichtige Dateien nie über offenes WLAN senden – VPN oder Handy-Hotspot nutzen.','Nur Messenger mit Ende-zu-Ende-Verschlüsselung nutzen und Sicherheitsnummern wichtiger Kontakte abgleichen.','Dringende Bitten über einen zweiten, bekannten Kanal prüfen und Codes nie weitergeben.'],
+['Check the sender domain, hover over links, never type data via an email link.','Never send important files over open Wi-Fi – use a VPN or your phone hotspot.','Use messengers with end-to-end encryption and compare security numbers of key contacts.','Verify urgent requests via a second, known channel and never share codes.'],
+['افحص نطاق المرسل، مرّر المؤشر فوق الروابط، ولا تُدخل بياناتك عبر رابط في بريد.','لا ترسل ملفات مهمة عبر شبكة مفتوحة – استخدم VPN أو نقطة اتصال هاتفك.','استخدم تطبيقات بتشفير من طرف إلى طرف وقارن أرقام الأمان لجهات الاتصال المهمة.','تحقق من الطلبات العاجلة عبر قناة ثانية معروفة ولا تشارك الرموز أبداً.']],
+M:[['Ein Schloss-Symbol heißt: Die Seite ist 100 % vertrauenswürdig.|Nein – es zeigt nur eine verschlüsselte Verbindung. Auch Betrüger-Seiten haben es.','Mit VPN bin ich im Netz komplett unangreifbar.|Nein – VPN schützt den Datenweg, nicht vor Phishing oder Viren.','Der Messenger-Anbieter kann meine Nachrichten trotzdem mitlesen.|Bei echter Ende-zu-Ende-Verschlüsselung nicht – nur Absender und Empfänger haben die Schlüssel.','Betrüger erkennt man immer an schlechtem Deutsch.|Nein – gute Fälschungen sind perfekt formuliert. Das Warnsignal ist der Druck.'],
+['A padlock means the site is 100% trustworthy.|No – it only shows an encrypted connection. Scam sites have it too.','With a VPN I am completely untouchable online.|No – a VPN protects the data path, not against phishing or malware.','The messenger company can still read my messages.|Not with true end-to-end encryption – only sender and recipient hold the keys.','Scammers always give themselves away with bad German.|No – good fakes are flawless. The warning sign is the pressure.'],
+['رمز القفل يعني أن الموقع موثوق 100٪.|لا – يدل فقط على اتصال مشفّر، وللمواقع الاحتيالية قفل أيضاً.','مع VPN أصبحت محصّناً تماماً على الإنترنت.|لا – يحمي الـVPN مسار البيانات فقط، لا من التصيّد أو البرمجيات الخبيثة.','شركة التطبيق تستطيع قراءة رسائلي رغم ذلك.|ليس مع التشفير الحقيقي من طرف إلى طرف – المفاتيح عند المرسل والمستلم فقط.','المحتالون يُكشفون دائماً من ألمانيتهم الركيكة.|لا – التزييف الجيد متقن لغوياً، والإشارة التحذيرية هي الضغط.']],
+rt:['Lukas’ Tagesbericht','Lukas’ daily report','تقرير لوكاس اليومي'],
+bd:[['Cyber-Profi 🛡️','Aufmerksam 👀','Noch Übungsbedarf 📚'],['Cyber pro 🛡️','Alert 👀','Needs practice 📚'],['محترف أمن 🛡️','يقظ 👀','بحاجة لتدريب 📚']],
+sum:['Kurzfassung für den Vortrag','Talk summary','ملخص للعرض'],
+sm:[['Phishing = gefälschte Nachrichten, die dich zum Klicken oder Verraten von Daten drängen.','Sichere Verbindung / VPN = verschlüsselter Tunnel, der dich in fremden WLANs schützt.','Ende-zu-Ende-Verschlüsselung = nur Sender und Empfänger können die Nachricht lesen.','Social Engineering = Betrug über Vertrauen und Druck – im Zweifel auf bekanntem Weg nachfragen.'],
+['Phishing = fake messages pushing you to click or hand over data.','Secure connection / VPN = an encrypted tunnel protecting you on foreign Wi-Fi.','End-to-end encryption = only sender and recipient can read the message.','Social engineering = fraud through trust and pressure – when in doubt, ask on a known channel.'],
+['التصيّد = رسائل مزيفة تدفعك للنقر أو كشف بياناتك.','الاتصال الآمن / VPN = نفق مشفّر يحميك في الشبكات الغريبة.','التشفير من طرف إلى طرف = المرسل والمستلم فقط يقرآن الرسالة.','الهندسة الاجتماعية = احتيال بالثقة والضغط – وعند الشك اسأل عبر قناة معروفة.']],
+tl:['Echte Schutzwerkzeuge','Real protection tools','أدوات حماية حقيقية'],
+TL:[['Passwort-Manager: pro Seite ein langes, eigenes Passwort.','Zwei-Faktor-Authentifizierung (2FA): zweiter Faktor – Code nie weitergeben.','VPN: im Café-, Hotel- und Bahnhofs-WLAN einschalten.'],
+['Password manager: one long, unique password per site.','Two-factor authentication (2FA): a second factor – never share the code.','VPN: switch it on in café, hotel and station Wi-Fi.'],
+['مدير كلمات المرور: كلمة سر طويلة ومختلفة لكل موقع.','المصادقة الثنائية (2FA): عامل ثانٍ – لا تشارك الرمز أبداً.','VPN: فعّله في شبكات المقاهي والفنادق والمحطات.']],
+tr:['Typische Fallen auf Deutsch','Typical traps in German','عبارات احتيال شائعة بالألمانية'],
+PE:[['Drohung plus Zeitdruck – echte Banken drohen nicht per Mail.','Ein Code gehört nur dir – auch Freunden nicht geben.','Echte Anbieter warnen nicht mit Links in Mails.'],
+['Threat plus time pressure – real banks don’t threaten by email.','A code is yours alone – not even for friends.','Real providers don’t warn with links in emails.'],
+['تهديد وضغط للوقت – البنوك الحقيقية لا تهدّد بالبريد.','الرمز لك وحدك – ولا حتى للأصدقاء.','الجهات الحقيقية لا تحذّر بروابط في البريد.']],
+cr:['Team (Namen eintragen)','Team credits (add names)','فريق العمل (أضف الأسماء)'],
+ph:['Name & Name','Name & Name','الاسم والاسم'],
+rs:['Tag neu starten','Restart day','ابدأ اليوم من جديد'],
+ml:['Deine Nachricht an Tim','Your message to Tim','رسالتك إلى تيم'],
+ph3:['Schreib Tim deine eigene Nachricht …','Write your own message to Tim …','اكتب رسالتك الخاصة إلى تيم …'],
+emp:['Schreib zuerst eine Nachricht oder wähle ein Beispiel.','Write a message first or pick a sample.','اكتب رسالة أولاً أو اختر مثالاً.'],
+smp:['Oder ein Beispiel wählen:','Or pick a sample:','أو اختر مثالاً:'],
+sl:[['🕖 Treffen um 19 Uhr','🔑 WLAN-Passwort','🎉 Danke!'],['🕖 Meet at 7 pm','🔑 Wi-Fi password','🎉 Thanks!'],['🕖 لقاء الساعة 7','🔑 كلمة سر الواي فاي','🎉 شكراً!']],
+s3:[['Das WLAN-Passwort fürs Lerntreffen: Kiwi-Sonne-42','Danke dir – du hast meinen Tag gerettet! 🎉'],['The Wi-Fi password for our study session: Kiwi-Sun-42','Thanks – you saved my day! 🎉'],['كلمة سر الواي فاي للمذاكرة: كيوي-شمس-42','شكراً لك – أنقذت يومي! 🎉']],
+encn:['Verschlüssele …','Encrypting …','جارٍ التشفير …'],
+evb:['👁️ Was sieht ein Mitleser?','👁️ What does an eavesdropper see?','👁️ ماذا يرى المتطفل؟'],
+evl:['🕵️ Mitleser auf dem Weg sieht:','🕵️ Eavesdropper on the path sees:','🕵️ المتطفل في الطريق يرى:'],
+evt:['👤 Tim erhält:','👤 Tim receives:','👤 تيم يستلم:'],
+evx:['Unlesbar – ohne Schlüssel nur Zeichensalat.','Unreadable – without the key it’s just gibberish.','غير مقروء – بلا مفتاح مجرد رموز.'],
+evw:['⏳ kommt gleich an …','⏳ arriving …','⏳ يصل الآن …'],
+kt:['🔑 Wer hat die Schlüssel?','🔑 Who holds the keys?','🔑 من يملك المفاتيح؟'],
+kq:['Wer kann Lukas’ Nachricht lesen?','Who can read Lukas’ message?','من يستطيع قراءة رسالة لوكاس؟'],
+ka:['Nur Lukas & Tim','Only Lukas & Tim','لوكاس وتيم فقط'],
+kb:['Auch das Netzwerk / ein Mitleser','The network / an eavesdropper too','الشبكة / المتطفل أيضاً'],
+kok:['Richtig! Nur Lukas und Tim haben die Schlüssel – Netzwerk, Anbieter und Mitleser sehen nur Zeichensalat.','Correct! Only Lukas and Tim hold the keys – the network, provider and eavesdroppers see only gibberish.','صحيح! المفاتيح مع لوكاس وتيم فقط – الشبكة والمزوّد والمتطفل يرون رموزاً فقط.'],
+kno:['Nicht ganz: Bei Ende-zu-Ende-Verschlüsselung liegen die Schlüssel nur bei Lukas und Tim – Mitleser sehen nur Zeichensalat.','Not quite: with end-to-end encryption only Lukas and Tim hold the keys – eavesdroppers see only gibberish.','ليس تماماً: في التشفير من طرف إلى طرف المفاتيح مع لوكاس وتيم فقط – والمتطفلون يرون رموزاً فقط.'],
+ed:['✏️ Ändern & neu verschlüsseln','✏️ Edit & encrypt again','✏️ عدّل وشفّر من جديد'],
+nw:['Gleiche Nachricht, neuer Zeichensalat – jedes Senden erzeugt einen frischen Chiffretext.','Same message, new gibberish – every send creates a fresh ciphertext.','الرسالة نفسها، رموز جديدة – كل إرسال ينتج نصاً مشفّراً جديداً.']
+};
+Object.assign(D,{
+hi:['Hi, ich bin Boti, dein Sicherheits-Assistent! 👋','Hi, I’m Boti, your safety assistant! 👋','أهلاً، أنا بوتي مساعدك الأمني! 👋'],
+hb:['💡 Tipp','💡 Hint','💡 تلميح'],
+ms:['Mission','Mission','المهمة'],
+nxt:['Nächste Mission','Next mission','المهمة التالية'],
+nxr:['Alle geschafft – öffne den Bericht!','All done – open your report!','أنهيت الكل – افتح التقرير!'],
+enc:['Kein Problem – so lernt man! Versuch es nochmal.','No worries – that’s how we learn! Try again.','لا بأس – هكذا نتعلم! حاول مجدداً.'],
+i0:['Öffne die E-Mail.','Open the email.','افتح البريد.'],
+i0b:['Tippe auf verdächtige Stellen, dann entscheide.','Tap the suspicious parts, then decide.','المس الأجزاء المشبوهة ثم قرّر.'],
+i1:['Wähle die sicherste Verbindung.','Pick the safest connection.','اختر الاتصال الأكثر أماناً.'],
+i2:['Schreibe oder wähle eine Nachricht und verschlüssele sie.','Write or pick a message and encrypt it.','اكتب رسالة أو اختر واحدة وشفّرها.'],
+i2b:['Sieh, was ein Mitleser sieht, und beantworte die Schlüssel-Frage.','See what an eavesdropper sees, then answer the key question.','شاهد ما يراه المتطفل ثم أجب عن سؤال المفاتيح.'],
+i3:['Öffne die Nachricht.','Open the message.','افتح الرسالة.'],
+i3b:['Wähle die sicherste Antwort.','Choose the safest reply.','اختر الرد الأكثر أماناً.'],
+h0:['Prüfe Absender, Druck-Wörter und Link – echte Firmen fragen so nie nach Daten.','Check the sender, pressure words and link – real companies never ask for data like this.','افحص المرسل وكلمات الضغط والرابط – الجهات الحقيقية لا تطلب البيانات هكذا.'],
+h1:['Offenes WLAN kann jeder mitlesen. Was schützt die Datei am besten?','Anyone can snoop on open Wi-Fi. What protects the file best?','أي شخص يتجسس على الشبكة المفتوحة. ما أفضل حماية للملف؟'],
+h2:['Verschlüssele die Nachricht und prüfe, wer die Schlüssel hat.','Encrypt the message and check who holds the keys.','شفّر الرسالة وتحقق ممن يملك المفاتيح.'],
+h3:['Echte Freunde kannst du zurückrufen. Einen Code gibst du nie weiter.','You can call real friends back. Never share a code.','يمكنك الاتصال بالأصدقاء الحقيقيين. لا تشارك الرمز أبداً.'],
+cf:['Hinweise gefunden','Clues found','أدلة مكتشفة'],
+u0:['Ihr Konto wird sofort gesperrt!','Your account will be locked immediately!','سيتم حظر حسابك فوراً!'],
+q0:['Bestätigen Sie Ihre Daten innerhalb von 24 Stunden.','Confirm your details within 24 hours.','أكّد بياناتك خلال 24 ساعة.'],
+cl0:['Absender: „paypa1“ mit Ziffer 1 und fremde Domain – nicht PayPal.','Sender: “paypa1” with a digit 1 and an odd domain – not PayPal.','المرسل: «paypa1» برقم 1 ونطاق غريب – ليس PayPal.'],
+cl1:['Drohung mit Zeitdruck: Du sollst hetzen statt denken.','A threat with time pressure: they want you to rush, not think.','تهديد مع ضغط للوقت: يريدونك أن تستعجل لا أن تفكر.'],
+cl2:['Echte Anbieter fragen nie per Mail nach deinen Daten.','Real providers never ask for your data by email.','الجهات الحقيقية لا تطلب بياناتك بالبريد أبداً.'],
+cl3:['Der Link führt zu paypa1-login.example, nicht zu PayPal.','The link leads to paypa1-login.example, not to PayPal.','الرابط يؤدي إلى paypa1-login.example وليس PayPal.'],
+sc1:['Die Bewerbung enthält persönliche Daten. Welche Verbindung ist am sichersten?','The application holds personal data. Which connection is the safest?','الطلب يحتوي بيانات شخصية. أي اتصال هو الأكثر أماناً؟'],
+o2a:['Öffentliches Café-WLAN','Public café Wi-Fi','واي فاي المقهى العام'],
+o2b:['Vertrauenswürdiges privates Uni-WLAN','Trusted private Uni Wi-Fi','واي فاي الجامعة الخاص الموثوق'],
+o2c:['Café-WLAN mit VPN','Café Wi-Fi with VPN','واي فاي المقهى مع VPN'],
+f1b:['Gut! Das VPN verschlüsselt den Weg. Noch besser: ein vertrauenswürdiges Netz.','Good! The VPN encrypts the path. Even better: a trusted network.','جيد! الـVPN يشفّر المسار. والأفضل شبكة موثوقة.'],
+f1c:['Perfekt! Ein vertrauenswürdiges privates WLAN ist die sicherste Wahl.','Perfect! A trusted private Wi-Fi is the safest choice.','ممتاز! الواي فاي الخاص الموثوق هو الأكثر أماناً.'],
+sms:['📩 SMS: Dein Code ist 482913 – niemals weitergeben!','📩 SMS: Your code is 482913 – never share it!','📩 رسالة: رمزك 482913 – لا تشاركه أبداً!']
+});
+const PHRASES=['Ihr Konto wird sofort gesperrt!','Schick mir schnell den Code!','Dringende Sicherheitswarnung'];
+const TIME=['08:30','13:00','17:30','21:00'],ICON=['☀️','⛅','🌇','🌙'],RISK=[1,2,0,2];
+const CH='#9x@!kL2%&7QzW$*mP+';
+
+/* ---------- Zustand ---------- */
+const S={L:'de',snd:1,st:0,res:[],m:'n',k:null,open:0,wifi:0,vpn:0,msg:null,ph:0,cph:'',rev:0,fx:0,busy:0,team:[],eve:0,q:0,flip:0,hint:0,cl:0,h:0,c:-1,n3:0,smp:0};
+const LI={de:0,en:1,ar:2};
+const t=k=>D[k][LI[S.L]];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const score=()=>Math.max(0,Math.min(100,20+S.res.reduce((a,b)=>a+(b||0),0)));
+const msgNow=()=>S.msg??[t('msg'),...t('s3')][S.smp|0];
+const m3=()=>msgNow().trim();
+const rnd=n=>Array.from({length:n},()=>CH[Math.random()*CH.length|0]).join('');
+
+/* ---------- Web-Audio-Töne (keine Dateien) ---------- */
+let ac,T3;
+function tone(kind){
+  if(!S.snd)return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const seq={click:[[700,.05]],safe:[[523,.1],[659,.1],[784,.2]],warn:[[200,.18,'square'],[140,.3,'square']],send:[[400,.07],[600,.07],[900,.12]]}[kind];
+    let at=ac.currentTime;
+    seq.forEach(([f,d,ty])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.08,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+d);at+=d;});
+  }catch(e){}
+}
+
+/* ---------- Aktionen ---------- */
+function set(p){Object.assign(S,p);render();}
+function go(i){tone('click');clearInterval(T3);set({st:i,m:'n',k:null,open:0,ph:0,rev:0,busy:0,eve:0,q:0,hint:0,cl:0,h:0,c:-1});}
+function again(){tone('click');clearInterval(T3);delete S.res[S.st];set({k:null,m:'n',ph:0,rev:0,busy:0,eve:0,q:0,hint:0,cl:0,h:0,c:-1});}
+function tip(){tone('click');set({h:1});}
+function clue(k){tone('safe');set({cl:S.cl|1<<k,c:k,h:0,m:'ok'});}
+function nxt(){window.scrollTo(0,0);go(S.st+1);}
+function decide(pts,key,bad){
+  S.res[S.st]=pts;S.k=key;S.h=0;S.m=bad?'bad':'ok';S.fx=bad;
+  tone(bad?'warn':'safe');render();S.fx=0;
+}
+function net(j){tone('send');decide([-10,20,10][j],['f1a','f1c','f1b'][j],j==0?1:0);}
+function typ(el){S.msg=el.value;S.hint=0;const h=$('#h3');if(h)h.hidden=true;}
+function pick(j){tone('click');set({msg:null,smp:j,hint:0,cl:0,h:0,c:-1});}
+function ans(v){tone(v==1?'safe':'warn');set({q:v});}
+function edit3(){tone('click');clearInterval(T3);delete S.res[2];set({ph:0,k:null,m:'n',busy:0,q:0});}
+function send3(){
+  if(S.busy)return;
+  const m=m3();
+  if(!m){S.hint=1;render();const e=$('#m3');if(e)e.focus();return;}
+  tone('send');clearInterval(T3);
+  const a=Array.from(m),L=a.length,n=Math.min(Math.max(L,10),26),N=20;
+  S.busy=1;S.ph=1;S.m='n';S.q=0;S.n3++;S.flip=Math.random()<.5?1:0;S.cph=rnd(n);render();
+  let c=0;
+  T3=setInterval(()=>{
+    c++;S.cph=rnd(n);
+    const k=Math.ceil(L*Math.min(c,N)/N),mo=$('#mo'),ci=$('#ci'),ei=$('#ei'),lk=$('#lk3');
+    if(mo)mo.textContent=rnd(k)+a.slice(k).join('');
+    if(ci)ci.textContent=S.cph;
+    if(ei)ei.textContent=S.cph;
+    if(lk&&c>=N/2&&lk.textContent!=='🔒'){lk.textContent='🔒';lk.classList.add('pop');}
+    if(c>N){clearInterval(T3);if(S.st===2&&S.busy){S.ph=2;decide(20,'f2',0);}S.busy=0;}
+  },80);
+}
+function dev3(fx){
+  const m=m3(),ph=S.ph;
+  let h=`<div class="dev ph${fx}"><b>Tim 🔒</b><br>`;
+  if(!ph){
+    h+=`<label for="m3"><small>${t('ml')}</small></label><textarea id="m3" dir="auto" rows="3" maxlength="140" placeholder="${t('ph3')}" oninput="typ(this)">${esc(msgNow())}</textarea>`
+     +`<small id="h3" class="pulse"${S.hint?'':' hidden'}>⚠️ ${t('emp')}</small>`
+     +`<div class="chips" role="group" aria-label="${t('smp')}"><small>${t('smp')}</small>`+t('sl').map((l,j)=>`<button class="b chip${S.msg===null&&S.smp==j?' on':''}" onclick="pick(${j})">${l}</button>`).join('')+`</div>`
+     +`<button class="b big" onclick="send3()">🔒 ${t('send2')}</button>`;
+    return h+`</div>`;
+  }
+  h+=`<div class="bub mor" dir="auto" id="mo">${esc(m)}</div><div class="cap"><span>Lukas</span><div class="pill"><span class="lock" id="lk3">${ph==2?'🔒':'🔓'}</span> <bdi dir="ltr" id="ci">${S.cph}</bdi></div><span>Tim</span></div>`
+   +(ph==2?(S.eve?'':`<div class="bub in" dir="auto">${esc(m)}</div>`):`<small class="pulse">🔐 ${t('encn')}</small>`)
+   +`<div><button class="b${S.eve?' on':''}" aria-pressed="${!!S.eve}" onclick="tone('click');set({eve:${S.eve?0:1}})">${t('evb')}</button></div>`
+   +(S.eve?`<div class="eve"><div><small>${t('evl')}</small><div class="pill" dir="ltr" id="ei">${S.cph}</div><small>🚫 ${t('evx')}</small></div><div><small>${t('evt')}</small>${ph==2?`<div class="bub in" dir="auto">${esc(m)}</div>`:`<br><small class="pulse">${t('evw')}</small>`}</div></div>`:'');
+  if(ph==2){
+    const op=[[1,'ka'],[2,'kb']];if(S.flip)op.reverse();
+    h+=`<div class="eve"><b>${t('kt')}</b><small>${t('kq')}</small><div class="btns">`+op.map(([v,k])=>`<button class="b${S.q==v?' on':''}" onclick="ans(${v})">${t(k)}</button>`).join('')+`</div>`
+     +(S.q?`<div class="st ${S.q==1?'ok':'bd'}" role="status">${S.q==1?'✅':'❌'} ${t(S.q==1?'kok':'kno')}</div>`:'')+`</div>`
+     +`<div class="row"><button class="b" onclick="edit3()">${t('ed')}</button>`+(S.n3>1?`<small>${t('nw')}</small>`:'')+`</div>`;
+  }
+  return h+`</div>`;
+}
+function restart(){tone('click');clearInterval(T3);S.res=[];S.msg=null;S.smp=0;S.n3=0;set({eve:0,q:0,hint:0,cl:0,h:0,c:-1,st:0,m:'n',k:null,open:0,ph:0,rev:0,wifi:0,vpn:0,busy:0});window.scrollTo(0,0);}
+
+/* ---------- Figuren (inline SVG) ---------- */
+const boti=()=>`<div class="boti" data-m="${S.m}"><svg viewBox="0 0 80 90" width="62" aria-hidden="true"><line x1="40" y1="12" x2="40" y2="4" stroke="#0c4a6e" stroke-width="3"/><circle cx="40" cy="4" r="4" fill="#fbbf24"/><rect x="12" y="12" width="56" height="42" rx="20" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="3"/><circle cx="30" cy="31" r="7" fill="#fff"/><circle cx="50" cy="31" r="7" fill="#fff"/><circle cx="31" cy="32" r="3.5" fill="#0c4a6e"/><circle cx="51" cy="32" r="3.5" fill="#0c4a6e"/><path class="mn" d="M33 44q7 5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path class="mo" d="M32 42q8 12 16 0z" fill="#fff"/><ellipse class="mb" cx="40" cy="46" rx="4" ry="5" fill="#fff"/><path d="M40 56l14 5v9q0 10-14 15q-14-5-14-15v-9z" fill="#fbbf24" stroke="#0c4a6e" stroke-width="3"/><path d="M34 70l5 5l8-9" stroke="#0c4a6e" stroke-width="3" fill="none"/></svg></div>`;
+const lukas=()=>`<svg class="lk" data-m="${S.m}" viewBox="0 0 110 150" aria-hidden="true"><path d="M25 150v-50q0-28 30-28t30 28v50z" fill="#0369a1"/><circle cx="55" cy="42" r="24" fill="#e8b98f"/><path d="M31 40q2-27 26-25q23 2 22 25q-9-12-24-10q-14 0-24 10z" fill="#3b2a20"/><circle cx="46" cy="44" r="2.5" fill="#0c2a43"/><circle cx="64" cy="44" r="2.5" fill="#0c2a43"/><path class="mn" d="M47 54q8 5 16 0" stroke="#7a3b2a" stroke-width="2" fill="none"/><path class="mo" d="M45 52q10 13 20 0z" fill="#7a3b2a"/><ellipse class="mb" cx="55" cy="56" rx="5" ry="6" fill="#7a3b2a"/><path class="mb" d="M84 26q-5 9 0 11q5-2 0-11z" fill="#0284c7"/><rect x="84" y="112" width="16" height="18" rx="3" fill="#fff" stroke="#0c4a6e"/><path d="M88 108q-3-5 0-9M94 108q-3-5 0-9" stroke="#5f8fb3" fill="none"/><rect x="2" y="122" width="30" height="22" rx="3" fill="#f59e0b"/><text x="6" y="137" font-size="10" fill="#0c2a43" font-family="sans-serif">Uni</text></svg>`;
+
+/* ---------- Boti-Assistent (vordefiniert, keine KI) ---------- */
+const cl=(k,x)=>{const f=S.cl>>k&1||S.res[0]!==undefined,n=[0,1,2,3].find(j=>!(S.cl>>j&1));return `<button class="cl${f?' f':''}${S.h&&!f&&k==n?' hn':''}" onclick="clue(${k})">${x}</button>`};
+const clist=()=>{const d=S.res[0]!==undefined,n=[0,1,2,3].filter(k=>S.cl>>k&1).length;return `<small>🔎 ${t('cf')}: ${n}/4</small>`+(d?[0,1,2,3].map(k=>`<p><small>🚩 ${t('cl'+k)}</small></p>`).join(''):'')};
+function bsay(o,bad){
+  const i=S.st,p=i==1?0:i==2?S.ph==2:S.open;let e='🤔',x,s='';
+  if(o){
+    const q=i==2?S.q:0;
+    x=t(q?q==1?'kok':'kno':S.k||'b'+i);e=bad?'😟':q==2?'💪':'🎉';
+    s=bad||q==2?'💪 '+t('enc'):i==2&&!q?'🔑 '+t('i2b'):i<3?'➡️ '+t('nxt')+': '+t('n')[i+1]:'📋 '+t('nxr');
+  }else if(S.h){e='💡';x=t('h'+i);}
+  else if(i==0&&S.c>=0){e='🔎';x=t('cl'+S.c);s=t('i0b');}
+  else{x=(i==0&&!S.open?t('hi')+' ':'')+t('b'+i);s=t('i'+i+(p?'b':''));}
+  return `<b>Boti ${e}</b> ${x}${s?`<small>${s}</small>`:''}`;
+}
+
+/* ---------- Ansichten ---------- */
+function head(){
+  const sc=score(),cls=sc>=60?'ok':sc>=40?'am':'bd';
+  return `<div class="row"><h1>🛡️ ${t('app')}</h1>`
+   +['de','en','ar'].map(l=>`<button class="b${S.L==l?' on':''}" onclick="set({L:'${l}'})">${l.toUpperCase()}</button>`).join('')
+   +`<button class="b${S.snd?' on':''}" aria-pressed="${!!S.snd}" onclick="S.snd^=1;tone('click');render()">${S.snd?'🔊':'🔇'} ${t('snd')}</button></div>`
+   +`<div class="row">`+TIME.map((x,i)=>`<button class="b${S.st==i?' on':''}" onclick="go(${i})">${x}${S.res[i]!==undefined?' ✓':''}</button>`).join('')
+   +`<button class="b${S.st==4?' on':''}" onclick="go(4)">📋 ${t('rep')}</button><span class="bar"><i class="${cls}" style="width:${sc}%"></i></span><b>${t('safe')} ${sc}</b></div>`;
+}
+
+function station(){
+  const i=S.st,o=S.res[i]!==undefined,bad=S.res[i]<0,fx=S.fx?' shake fl':'',lv=RISK[i],d=S.k;
+  const go1=(p,k,b)=>`onclick="decide(${p},'${k}',${b})"`;
+  let dev='';
+  if(i==0){
+    dev=`<div class="dev${fx}"><small dir="ltr">✉️ lukas.m@uni-musterstadt.de</small>`
+     +(S.open?`<div class="mail">${cl(0,`<bdi dir="ltr">PayPal Service &lt;service@paypa1-sicherheit.de&gt;</bdi>`)}<br>${cl(1,`<b>${t('subj')}</b>`)}<p>${cl(1,t('u0'))} ${cl(2,t('q0'))}</p>${cl(3,`<span class="lnk">${t('lnk')}</span>`)}</div>${clist()}`
+        +(o?'':`<div class="btns"><button class="b" ${go1(-10,'f0a',1)}>${t('c0a')}</button><button class="b" ${go1(20,'f0b',0)}>${t('c0b')}</button></div>`)
+      :`<div class="mail"><b>${t('subj')}</b></div><button class="b big" onclick="tone('click');set({open:1})">${t('open0')}</button>`)+`</div>`;
+  }else if(i==1){
+    const leak=d=='f1a',tun=d=='f1b',sec=d=='f1c';
+    dev=`<div class="dev${fx}">📄 <bdi dir="ltr">Bewerbung.pdf</bdi><p><small>${t('sc1')}</small></p>`
+     +(o?'':`<div class="btns">`+[['📶','o2a'],['🏠','o2b'],['📶🔐','o2c']].map(([e,k],j)=>`<button class="b opt" onclick="net(${j})">${e} ${t(k)}</button>`).join('')+`</div>`)
+     +`<svg class="net" viewBox="0 0 320 80" aria-hidden="true"><text x="6" y="46" font-size="30">💻</text><text x="276" y="46" font-size="30">🏢</text>${tun?'<path class="tubo" d="M50 38H270"/>':''}<path class="${leak?'leak':tun||sec?'tun':'pipe'}" d="M50 38H270"/>${leak?'<text x="146" y="22" font-size="22">👁️</text><text x="100" y="70" font-size="12" class="lb">Bewerbung.pdf</text>':''}${tun?'<text x="108" y="70" font-size="12" class="lo">#9x@!kL2…</text>':''}</svg></div>`;
+  }else if(i==2){
+    dev=dev3(fx);
+  }else{
+    dev=`<div class="dev ph${fx}">`
+     +(!S.open?`<b>📱 1 ✉️</b><br><button class="b big" onclick="tone('click');set({open:1})">${t('open3')}</button>`
+      :`<small>${t('tmn')}</small><br><div class="bub in">${t('tm4')}</div><div class="mail"><small>${t('sms')}</small></div>`
+        +(o?'':`<div class="urg"><i></i></div><small class="pulse">⏳ ${t('urg')}</small><div class="btns"><button class="b" ${go1(-15,'f3a',1)}>${t('c3a')}</button><button class="b" ${go1(10,'f3b',0)}>${t('c3b')}</button><button class="b" ${go1(20,'f3c',0)}>${t('c3c')}</button></div>`))+`</div>`;
+  }
+  const result=o?`<div class="st ${bad?'bd':'ok'}">${bad?'⚠️ '+t('trap'):'✅ '+t('ok')}</div><div class="row"><button class="b" onclick="again()">${bad?t('retry'):t('sw')}</button><button class="b big" onclick="nxt()">${i<3?'➡️ '+t('nxt'):'📋 '+t('rep')}</button></div>`:'';
+  const [my,fa]=t('M')[i].split('|');
+  const cards=(o?`<div class="c"><h3>🔎 ${t('al')}</h3>${t('A')[i]}</div>`:'')
+   +`<div class="c"><h3>🧐 ${t('my')}</h3><p><i>${my}</i></p>${S.rev?`<p><mark>${t('ft')}</mark> ${fa}</p>`:`<button class="b" onclick="set({rev:1})">${t('rv')}</button>`}</div>`;
+  return `<div class="row"><b>${t('ms')} ${i+1}/4</b> <span class="dots" aria-hidden="true">${[0,1,2,3].map(j=>S.res[j]!==undefined?'●':j==i?'◉':'○').join('')}</span></div><h2>${TIME[i]} · ${t('n')[i]} <span class="rk r${lv}">${t('risk')}: ${t('lv')[lv]}</span></h2>`
+   +`<div class="grid"><div><div class="scene" data-s="${i}"><span class="sun">${ICON[i]}</span>${boti()}${lukas()}</div><div class="say" aria-live="polite">${bsay(o,bad)}</div>${o?'':`<div class="row"><button class="b" onclick="tip()">${t('hb')}</button></div>`}</div>`
+   +`<div>${dev}${result}<div style="margin-top:12px">${cards}</div></div></div>`;
+}
+
+function report(){
+  const sc=score(),b=t('bd')[sc>=90?0:sc>=60?1:2];
+  return `<h2>📋 ${t('rt')}</h2><div class="c"><div class="score">${sc}/100</div><b>${b}</b></div>`
+   +`<div class="c"><h3>${t('sum')}</h3>`+[0,1,2,3].map(i=>`<p><button class="b" onclick="go(${i})">${TIME[i]}</button> <b>${t('n')[i]}</b> ${S.res[i]===undefined?'–':S.res[i]<0?'⚠️':'✅'}<br>${t('sm')[i]}</p>`).join('')+`</div>`
+   +`<div class="grid"><div class="c"><h3>🧰 ${t('tl')}</h3>`+t('TL').map(x=>`<p>${x}</p>`).join('')+`</div>`
+   +`<div class="c"><h3>🚩 ${t('tr')}</h3>`+PHRASES.map((p,i)=>`<p><mark><bdi dir="ltr">„${p}“</bdi></mark><br>${t('PE')[i]}</p>`).join('')+`</div></div>`
+   +`<div class="c"><h3>👥 ${t('cr')}</h3><div class="grid">`+[0,1,2,3].map(i=>`<div class="slot"><small>${TIME[i]} · ${t('n')[i]}</small><div contenteditable="true" spellcheck="false" data-ph="${t('ph')}" oninput="S.team[${i}]=this.textContent">${esc(S.team[i]||'')}</div></div>`).join('')+`</div></div>`
+   +`<button class="b big" onclick="restart()">🔄 ${t('rs')}</button>`;
+}
+
+function render(){
+  const R=document.documentElement;R.lang=S.L;R.dir=S.L=='ar'?'rtl':'ltr';
+  $('#hd').innerHTML=head();
+  $('#mn').innerHTML=S.st<4?station():report();
+}
+render();
+</script>
+</body>
+</html>
